@@ -1,0 +1,83 @@
+{
+  "name": "code-tutor-agent",
+  "displayName": "code-tutor-agent",
+  "description": "基于支架式教学的编程辅导智能体",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.107.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "code-tutor-agent.triggerHint",
+        "title": "触发编程提示"
+      },
+      {
+        "command": "code-tutor-agent.openChat",
+        "title": "打开 Code Tutor 对话"
+      }
+    ],
+    "configuration": {
+      "title": "Code Tutor Agent",
+      "properties": {
+        "codeTutor.apiKey": {
+          "type": "string",
+          "default": "",
+          "description": "LLM API 密钥"
+        },
+        "codeTutor.apiEndpoint": {
+          "type": "string",
+          "default": "https://api.openai.com/v1",
+          "description": "OpenAI 兼容的 API 端点"
+        },
+        "codeTutor.model": {
+          "type": "string",
+          "default": "gpt-4o",
+          "description": "使用的模型名称"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run package",
+    "compile": "npm run check-types && npm run lint && node esbuild.js && node esbuild.webview.js",
+    "build:webview": "node esbuild.webview.js",
+    "watch": "npm-run-all -p watch:*",
+    "watch:esbuild": "node esbuild.js --watch",
+    "watch:webview": "node esbuild.webview.js --watch",
+    "watch:tsc": "tsc --noEmit --watch --project tsconfig.json",
+    "package": "npm run check-types && npm run lint && node esbuild.js --production && node esbuild.webview.js --production",
+    "compile-tests": "tsc -p . --outDir out",
+    "watch-tests": "tsc -p . -w --outDir out",
+    "pretest": "npm run compile-tests && npm run compile && npm run lint",
+    "check-types": "tsc --noEmit && tsc --noEmit --project tsconfig.webview.json",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "22.x",
+    "@types/react": "^19.2.15",
+    "@types/react-dom": "^19.2.3",
+    "@types/vscode": "^1.116.0",
+    "@vscode/test-cli": "^0.0.12",
+    "@vscode/test-electron": "^2.5.2",
+    "esbuild": "^0.27.3",
+    "eslint": "^9.39.3",
+    "npm-run-all": "^4.1.5",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.56.1"
+  },
+  "dependencies": {
+    "react": "^19.2.6",
+    "react-dom": "^19.2.6",
+    "zustand": "^5.0.13"
+  }
+}
